@@ -15,4 +15,9 @@ app.get("/clinics", async (req, res) => {
   const result = await pool.query("SELECT * FROM clinics");
   res.json(result.rows);
 });
+
+app.use((err, req, res, next) => {
+  console.error(err); // poori detail sirf terminal me
+  res.status(500).json({ error: "Something went wrong" });
+});
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
