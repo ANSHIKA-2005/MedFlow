@@ -2,6 +2,7 @@ import { Router } from "express";
 import bcrypt from "bcrypt";
 import { pool } from "../../db.js";
 import jwt from "jsonwebtoken";
+import { requireAuth } from "../../middleware/auth.js";
 
 const router = Router();
 
@@ -54,6 +55,14 @@ router.post("/login", async (req, res) => {
   });
 
   res.json({ token });
+});
+
+router.get("/me", requireAuth, async (req, res) => {
+  const result = await pool.query(
+    "SELECT id, name, email FROM users WHERE id = $1",
+    [req.userId]
+  );
+  res.json(result.rows[0]);
 });
 
 export default router;
